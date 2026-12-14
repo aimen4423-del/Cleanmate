@@ -1,0 +1,27 @@
+name: Unpack CleanMate
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract cleanmate-app.zip
+        if: hashFiles('cleanmate-app.zip') != ''
+        run: |
+          unzip -o cleanmate-app.zip
+          if [ -d "cleanmate-app" ]; then
+            cp -r cleanmate-app/. .
+            rm -rf cleanmate-app
+          fi
+          rm -f cleanmate-app.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack CleanMate project files" || exit 0
+          git push
