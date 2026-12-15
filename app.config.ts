@@ -1,4 +1,5 @@
-import { ExpoConfig, ConfigContext } from 'expo/config';
+import * as FileSystem from 'expo-file-system/legacy';
+
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
