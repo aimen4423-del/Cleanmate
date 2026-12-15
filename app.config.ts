@@ -9,6 +9,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   scheme: 'cleanmate',
   userInterfaceStyle: 'dark',
   backgroundColor: '#0B131E',
+  owner: 'aiimn123s-team',
+  extra: {
+    eas: {
+      projectId: '0762dc26-2168-42fe-8f8f-cfd62e64c8df',
+    },
+  },
+
   android: {
     package: 'com.cleanmate.app',
     versionCode: 1,
